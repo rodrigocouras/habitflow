@@ -1,0 +1,871 @@
+
+/* =========================================
+   HABITFLOW — DASHBOARD REDESIGN
+   Estilo premium, elegante e minimalista
+========================================= */
+
+.dashboard-page {
+  --dash-bg: #f5f3ee;
+  --dash-surface: #ffffff;
+  --dash-green: #294b3a;
+  --dash-green-light: #e2eadd;
+  --dash-green-soft: #f0f4ed;
+  --dash-text: #26332b;
+  --dash-muted: #7c827b;
+  --dash-border: #e9e9e2;
+  --dash-sand: #eee5d8;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--dash-text);
+  padding-bottom: 48px;
+}
+
+.dashboard-page,
+.dashboard-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.dashboard-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 300px;
+  margin-bottom: 42px;
+  padding: 42px 48px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #e8e8df;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 88% 15%,
+      rgba(220, 229, 216, 0.75),
+      transparent 32%
+    ),
+    linear-gradient(120deg, #fffefa 0%, #f3f3eb 100%);
+}
+
+.dashboard-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.dashboard-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #64806a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 49px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.12;
+}
+
+.dashboard-hero h1 span {
+  color: #7d967d;
+  font-style: italic;
+}
+
+.dashboard-hero-content > p {
+  max-width: 450px;
+  margin: 19px 0 22px;
+  color: #777e76;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.dashboard-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #657267;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.dashboard-date-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #759477;
+}
+
+/* Elemento decorativo */
+
+.dashboard-hero-decoration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+  margin-right: 18px;
+}
+
+.dashboard-decoration-circle {
+  position: absolute;
+  border: 1px solid rgba(83, 116, 86, 0.2);
+  border-radius: 50%;
+}
+
+.dashboard-circle-one {
+  width: 170px;
+  height: 170px;
+}
+
+.dashboard-circle-two {
+  width: 215px;
+  height: 215px;
+  border-style: dashed;
+  border-color: rgba(83, 116, 86, 0.16);
+}
+
+.dashboard-decoration-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(83, 116, 86, 0.15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 35px rgba(41, 75, 58, 0.07);
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+}
+
+.dashboard-decoration-leaf {
+  align-self: flex-start;
+  margin-top: 25px;
+  color: #7d967d;
+  font-family: sans-serif;
+  font-size: 12px;
+}
+
+/* =========================================
+   INTRODUÇÃO ÀS ESTATÍSTICAS
+========================================= */
+
+.dashboard-content {
+  min-width: 0;
+}
+
+.dashboard-section-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.dashboard-section-intro .dashboard-eyebrow {
+  margin-bottom: 8px;
+}
+
+.dashboard-section-intro h2 {
+  margin: 0;
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.7px;
+}
+
+.dashboard-section-intro p {
+  margin: 9px 0 0;
+  color: var(--dash-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CONTENTOR DAS ESTATÍSTICAS
+========================================= */
+
+.dashboard-page .stats-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+  width: 100%;
+}
+
+.dashboard-page .stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   CARTÕES DE ESTATÍSTICAS
+========================================= */
+
+.dashboard-page .stats-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+  min-height: 138px;
+  padding: 23px;
+  border: 1px solid var(--dash-border);
+  border-radius: 17px;
+  background: var(--dash-surface);
+  box-shadow: 0 3px 12px rgba(37, 54, 42, 0.025);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.dashboard-page .stats-card:hover {
+  transform: translateY(-3px);
+  border-color: #d7e0d3;
+  box-shadow: 0 10px 28px rgba(37, 54, 42, 0.06);
+}
+
+.dashboard-page .stats-card > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--dash-green-soft);
+  font-size: 18px;
+}
+
+.dashboard-page .stats-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-page .stats-card p {
+  margin: 2px 0 10px;
+  color: var(--dash-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dashboard-page .stats-card strong {
+  display: block;
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+.dashboard-page .stats-card .stats-progress-track {
+  margin-top: 13px;
+}
+
+.dashboard-page .stats-streak-habits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dashboard-page .stats-streak-habits small {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 9px;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+  background: #f3f5ef;
+  color: #617361;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SECÇÕES DE ANÁLISE
+========================================= */
+
+.dashboard-page .stats-analytics-section {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-page .stats-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.dashboard-page .stats-section-heading h2 {
+  margin: 0;
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+}
+
+.dashboard-page .stats-section-heading p {
+  margin: 7px 0 0;
+  color: var(--dash-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dashboard-page .stats-period-label {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--dash-border);
+  border-radius: 30px;
+  background: #fff;
+  color: #738073;
+  font-size: 11px;
+}
+
+/* =========================================
+   RESUMO SEMANAL E MENSAL
+========================================= */
+
+.dashboard-page .stats-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.dashboard-page .stats-analytics-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid var(--dash-border);
+  border-radius: 17px;
+  background: var(--dash-surface);
+  box-shadow: 0 3px 12px rgba(37, 54, 42, 0.025);
+}
+
+.dashboard-page .stats-analytics-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #647165;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-page .stats-analytics-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--dash-green-soft);
+  font-size: 16px;
+}
+
+.dashboard-page .stats-analytics-percentage {
+  display: block;
+  margin: 23px 0 16px;
+  color: var(--dash-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 43px;
+  font-weight: 400;
+  letter-spacing: -1.4px;
+  line-height: 1.1;
+}
+
+.dashboard-page .stats-progress-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf0e9;
+}
+
+.dashboard-page .stats-progress-fill {
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: inherit;
+  background: #729074;
+  transition: width 350ms ease;
+}
+
+.dashboard-page .stats-analytics-caption {
+  margin: 12px 0 0;
+  color: var(--dash-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   DIAS MAIS PRODUTIVOS
+========================================= */
+
+.dashboard-page .stats-productivity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  padding: 27px;
+  border: 1px solid var(--dash-border);
+  border-radius: 17px;
+  background: var(--dash-surface);
+}
+
+.dashboard-page .stats-day-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 43px;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+
+.dashboard-page .stats-day-name {
+  color: #626d63;
+  font-size: 12px;
+}
+
+.dashboard-page .stats-day-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf0e9;
+}
+
+.dashboard-page .stats-day-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #729074;
+  transition: width 350ms ease;
+}
+
+.dashboard-page .stats-day-percent {
+  color: var(--dash-green);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.dashboard-page .stats-empty {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--dash-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   HÁBITOS A MELHORAR
+========================================= */
+
+.dashboard-page .stats-low-habits {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 25px;
+  border: 1px solid var(--dash-border);
+  border-radius: 17px;
+  background: var(--dash-surface);
+}
+
+.dashboard-page .stats-low-habit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-width: 0;
+  padding: 21px 0;
+  border-bottom: 1px solid #f0f0eb;
+}
+
+.dashboard-page .stats-low-habit:last-child {
+  border-bottom: none;
+}
+
+.dashboard-page .stats-low-habit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dashboard-page .stats-low-habit-info strong {
+  color: var(--dash-text);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .stats-low-habit-info span {
+  color: var(--dash-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.dashboard-page .stats-low-habit-progress {
+  display: grid;
+  grid-template-columns: minmax(90px, 170px) 38px;
+  align-items: center;
+  gap: 13px;
+  width: min(45%, 230px);
+  flex-shrink: 0;
+}
+
+.dashboard-page .stats-low-habit-progress strong {
+  color: var(--dash-green);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* =========================================
+   CARREGAMENTO
+========================================= */
+
+.dashboard-page .stats-loading {
+  padding: 45px 20px;
+  border: 1px solid var(--dash-border);
+  border-radius: 17px;
+  background: #fff;
+  color: var(--dash-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVO — TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .dashboard-hero {
+    padding: 36px;
+  }
+
+  .dashboard-hero-decoration {
+    width: 165px;
+    height: 165px;
+    margin-right: 5px;
+  }
+
+  .dashboard-circle-one {
+    width: 135px;
+    height: 135px;
+  }
+
+  .dashboard-circle-two {
+    width: 165px;
+    height: 165px;
+  }
+
+  .dashboard-page .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   RESPONSIVO — TELEMÓVEL
+========================================= */
+
+@media (max-width: 640px) {
+  .dashboard-page {
+    padding-bottom: 28px;
+  }
+
+  .dashboard-hero {
+    min-height: auto;
+    margin-bottom: 32px;
+    padding: 29px 23px;
+    border-radius: 19px;
+  }
+
+  .dashboard-hero-content {
+    max-width: 100%;
+  }
+
+  .dashboard-hero h1 {
+    font-size: clamp(33px, 8vw, 42px);
+    letter-spacing: -1.2px;
+  }
+
+  .dashboard-hero-content > p {
+    max-width: 100%;
+    margin: 16px 0 19px;
+    font-size: 13px;
+  }
+
+  .dashboard-hero-decoration {
+    display: none;
+  }
+
+  .dashboard-section-intro {
+    margin-bottom: 19px;
+  }
+
+  .dashboard-section-intro h2 {
+    font-size: 27px;
+  }
+
+  .dashboard-page .stats-dashboard {
+    gap: 29px;
+  }
+
+  .dashboard-page .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .dashboard-page .stats-card {
+    flex-direction: column;
+    gap: 12px;
+    min-height: 145px;
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .dashboard-page .stats-card > span {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .dashboard-page .stats-card p {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .dashboard-page .stats-card strong {
+    font-size: 26px;
+  }
+
+  .dashboard-page .stats-analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dashboard-page .stats-analytics-card {
+    padding: 21px;
+  }
+
+  .dashboard-page .stats-analytics-percentage {
+    margin: 19px 0 14px;
+    font-size: 38px;
+  }
+
+  .dashboard-page .stats-section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-page .stats-section-heading h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-page .stats-period-label {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .dashboard-page .stats-productivity-card {
+    gap: 20px;
+    padding: 22px 16px;
+  }
+
+  .dashboard-page .stats-day-row {
+    grid-template-columns: 72px minmax(0, 1fr) 35px;
+    gap: 9px;
+  }
+
+  .dashboard-page .stats-day-name {
+    font-size: 11px;
+  }
+
+  .dashboard-page .stats-day-percent {
+    font-size: 11px;
+  }
+
+  .dashboard-page .stats-low-habits {
+    padding: 0 17px;
+  }
+
+  .dashboard-page .stats-low-habit {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    padding: 18px 0;
+  }
+
+  .dashboard-page .stats-low-habit-progress {
+    grid-template-columns: minmax(0, 1fr) 38px;
+    width: 100%;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *,
+  .dashboard-page *::before,
+  .dashboard-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* Evolução semanal */
+
+.stats-week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 230px;
+  padding: 24px 20px 16px;
+  border: 1px solid var(--hf-border);
+  border-radius: var(--hf-radius-xl);
+  background: var(--hf-surface);
+}
+
+.stats-week-column {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stats-week-value {
+  min-height: 18px;
+  color: var(--hf-text-muted);
+  font-size: 11px;
+}
+
+.stats-week-bar-track {
+  display: flex;
+  width: 100%;
+  max-width: 44px;
+  height: 145px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hf-surface-soft);
+}
+
+.stats-week-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 999px;
+  background: var(--hf-forest);
+  transition: height 350ms ease;
+}
+
+.stats-week-day {
+  color: var(--hf-text-muted);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.stats-best-rank {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--hf-sage);
+  color: var(--hf-forest);
+  font-size: 11px;
+}
+
+:root[data-theme="dark"] .stats-week-bar {
+  background: #9AB79D;
+}
+
+:root[data-theme="dark"] .stats-best-rank {
+  background: #2C4030;
+  color: #B7CFB5;
+}
+
+@media (max-width: 600px) {
+  .stats-week-chart {
+    gap: 7px;
+    padding: 20px 10px 14px;
+  }
+
+  .stats-week-bar-track {
+    height: 115px;
+  }
+
+  .stats-week-day {
+    font-size: 10px;
+  }
+
+  .stats-week-value {
+    font-size: 10px;
+  }
+}
+
+
+/* ========================================
+   LARGURA UNIFORME DAS PÁGINAS
+======================================== */
+
+:root {
+  --hf-content-max-width: 1100px;
+}
+
+.app-section {
+  width: 100%;
+  max-width: var(--hf-content-max-width);
+  margin-right: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* Evita que os elementos ultrapassem a página */
+.app-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Em ecrãs mais pequenos, utiliza a largura disponível */
+@media (max-width: 760px) {
+  .app-section {
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,873 @@
+
+/* =========================================
+   HABITFLOW — HISTÓRICO E CALENDÁRIO
+   Identidade visual: clean, natural e moderna
+========================================= */
+
+.habit-history {
+  --history-green: #244536;
+  --history-green-light: #dce8dc;
+  --history-green-soft: #eef4ed;
+  --history-sand: #d9b99b;
+  --history-text: #252c28;
+  --history-muted: #788078;
+  --history-border: #e7e9e2;
+  --history-surface: #ffffff;
+  --history-background: #f8f8f4;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--history-text);
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.habit-history-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.habit-history-header h2 {
+  margin: 0;
+  color: var(--history-text);
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+
+.habit-history-header p {
+  margin: 9px 0 0;
+  color: var(--history-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CARTÃO DO CALENDÁRIO
+========================================= */
+
+.habit-calendar {
+  width: 100%;
+  min-width: 0;
+  padding: 26px;
+  overflow: hidden;
+  background: var(--history-surface);
+  border: 1px solid var(--history-border);
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgb(37 44 40 / 3%);
+}
+
+/* =========================================
+   NAVEGAÇÃO ENTRE MESES
+========================================= */
+
+.calendar-navigation {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.calendar-navigation h3 {
+  margin: 0;
+  color: var(--history-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
+  letter-spacing: -0.025em;
+}
+
+.calendar-navigation button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  color: var(--history-green);
+  background: var(--history-background);
+  border: 1px solid var(--history-border);
+  border-radius: 13px;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.calendar-navigation button:hover {
+  color: #ffffff;
+  background: var(--history-green);
+  border-color: var(--history-green);
+  transform: translateY(-1px);
+}
+
+.calendar-navigation button:focus-visible,
+.calendar-day:focus-visible {
+  outline: 3px solid rgb(74 125 91 / 35%);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   GRELHA DO CALENDÁRIO
+========================================= */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.calendar-weekday {
+  padding: 0 0 12px;
+  color: var(--history-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+}
+
+.calendar-empty {
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+}
+
+/* =========================================
+   DIAS DO CALENDÁRIO
+========================================= */
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px;
+  overflow: hidden;
+  color: var(--history-text);
+  background: var(--history-background);
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.calendar-day:hover {
+  border-color: #b9cbb9;
+  box-shadow: 0 3px 9px rgb(36 69 54 / 8%);
+  transform: translateY(-2px);
+}
+
+.calendar-day-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* Dia selecionado */
+
+.calendar-day.selected-day {
+  z-index: 1;
+  border: 2px solid var(--history-green) !important;
+  box-shadow: 0 0 0 3px rgb(36 69 54 / 10%);
+  font-weight: 800;
+}
+
+/* Dia atual */
+
+.calendar-day.today {
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px var(--history-green);
+}
+
+.calendar-day.today.selected-day {
+  box-shadow:
+    0 0 0 3px rgb(36 69 54 / 10%),
+    inset 0 0 0 1px var(--history-green);
+}
+
+/* =========================================
+   ESTADOS DOS DIAS
+   Compatíveis com as classes do JSX
+========================================= */
+
+.calendar-day.status-complete {
+  color: #ffffff;
+}
+
+.calendar-day.status-complete .calendar-day-dot {
+  background: #ffffff;
+  opacity: 0.85;
+}
+
+.calendar-day.status-partial {
+  color: #332d1a;
+}
+
+.calendar-day.status-partial .calendar-day-dot {
+  background: #332d1a;
+  opacity: 0.65;
+}
+
+.calendar-day.status-missed {
+  color: #ffffff;
+}
+
+.calendar-day.status-missed .calendar-day-dot {
+  background: #ffffff;
+  opacity: 0.8;
+}
+
+.calendar-day.status-pending {
+  color: var(--history-green);
+  background: var(--history-green-soft);
+  border: 1px dashed #9eb5a0;
+}
+
+.calendar-day.status-pending .calendar-day-dot {
+  background: var(--history-green);
+  opacity: 0.75;
+}
+
+.calendar-day.status-rest {
+  color: #858b82;
+  background: #f1f2ed;
+}
+
+.calendar-day.status-rest .calendar-day-dot {
+  background: #a5aaa1;
+  opacity: 0.45;
+}
+
+.calendar-day.status-future {
+  color: #aeb2aa;
+  background: #fbfbf8;
+  cursor: pointer;
+}
+
+.calendar-day.status-future .calendar-day-dot {
+  opacity: 0.15;
+}
+
+/* =========================================
+   LEGENDA
+========================================= */
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+  padding-top: 19px;
+  border-top: 1px solid var(--history-border);
+}
+
+.calendar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--history-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.calendar-legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 4px;
+}
+
+.calendar-legend-dot.status-missed {
+  background: #dc2626;
+}
+
+.calendar-legend-dot.status-partial {
+  background: #eab308;
+}
+
+.calendar-legend-dot.status-complete {
+  background: #16a34a;
+}
+
+.calendar-legend-dot.status-rest {
+  background: #dfe2d9;
+  border: 1px solid #cbd0c5;
+}
+
+/* =========================================
+   DETALHES DO DIA SELECIONADO
+========================================= */
+
+.habit-history-details {
+  min-width: 0;
+  margin-top: 24px;
+  padding: 26px;
+  background: var(--history-surface);
+  border: 1px solid var(--history-border);
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgb(37 44 40 / 3%);
+}
+
+.habit-history-details h3 {
+  margin: 0;
+  color: var(--history-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: capitalize;
+  letter-spacing: -0.025em;
+}
+
+.habit-history-details h4 {
+  margin: 26px 0 14px;
+  color: var(--history-text);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.history-summary {
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
+  padding: 13px 15px;
+  color: var(--history-green);
+  background: var(--history-green-soft);
+  border: 1px solid #e1eade;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* =========================================
+   LISTA DE HÁBITOS
+========================================= */
+
+.history-completion-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.history-completion-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: var(--history-background);
+  border: 1px solid var(--history-border);
+  border-radius: 15px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.history-completion-item:hover {
+  border-color: #cbd8c9;
+  transform: translateY(-1px);
+}
+
+/* Ícone */
+
+.history-habit-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  color: var(--history-green);
+  background: #e6eee3;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+/* Nome e estado */
+
+.history-habit-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-habit-info > span,
+.history-completion-item > span:not(.history-habit-icon):not(.history-completion-check) {
+  overflow-wrap: anywhere;
+  color: var(--history-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.history-habit-info small {
+  color: var(--history-muted);
+  font-size: 0.77rem;
+}
+
+/* Símbolo de conclusão */
+
+.history-completion-check {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Concluído */
+
+.history-completion-item.history-done {
+  background: #f5f8f3;
+  border-color: #e0e9dc;
+}
+
+.history-done .history-completion-check {
+  color: #ffffff;
+  background: var(--history-green);
+}
+
+/* Por realizar */
+
+.history-completion-item.history-missed {
+  background: #fffafa;
+  border-color: #f0e5e1;
+}
+
+.history-missed .history-habit-icon {
+  color: #9d6458;
+  background: #f6e9e5;
+}
+
+.history-missed .history-completion-check {
+  color: #a75c50;
+  background: #f6e9e5;
+}
+
+/* =========================================
+   ESTADOS VAZIOS E RESUMOS
+========================================= */
+
+.history-empty {
+  margin: 18px 0 0;
+  padding: 20px;
+  color: var(--history-muted);
+  background: var(--history-background);
+  border: 1px dashed var(--history-border);
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.history-pending-summary {
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  color: #8d5d35;
+  background: #fbf3e9;
+  border: 1px solid #f0e3d2;
+  border-radius: 12px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.history-weekly-section {
+  margin-top: 28px;
+  padding-top: 4px;
+  border-top: 1px solid var(--history-border);
+}
+
+/* =========================================
+   MODO ESCURO
+   Compatível com data-theme="escuro"
+========================================= */
+
+html[data-theme="escuro"] .habit-history {
+  --history-green: #a7c7aa;
+  --history-green-light: #344b39;
+  --history-green-soft: #29392d;
+  --history-sand: #d9b99b;
+  --history-text: #edf0e9;
+  --history-muted: #a4ada3;
+  --history-border: #343c35;
+  --history-surface: #202722;
+  --history-background: #272e28;
+}
+
+html[data-theme="escuro"] .calendar-day.status-rest {
+  color: #aab1a7;
+  background: #303730;
+}
+
+html[data-theme="escuro"] .calendar-day.status-future {
+  color: #727b72;
+  background: #252b26;
+}
+
+html[data-theme="escuro"] .calendar-day.status-pending {
+  color: #c4ddc4;
+  background: #29392d;
+  border-color: #607c63;
+}
+
+html[data-theme="escuro"] .history-completion-item.history-done {
+  background: #29352b;
+  border-color: #3b4b3c;
+}
+
+html[data-theme="escuro"] .history-completion-item.history-missed {
+  background: #352b29;
+  border-color: #4b3632;
+}
+
+html[data-theme="escuro"] .history-habit-icon {
+  color: #c2d9bf;
+  background: #344637;
+}
+
+html[data-theme="escuro"] .history-missed .history-habit-icon,
+html[data-theme="escuro"] .history-missed .history-completion-check {
+  color: #edb1a5;
+  background: #49312d;
+}
+
+html[data-theme="escuro"] .history-summary {
+  color: #c2d9bf;
+  background: #29392d;
+  border-color: #3b4b3c;
+}
+
+html[data-theme="escuro"] .history-pending-summary {
+  color: #e6c49e;
+  background: #3a3025;
+  border-color: #4d4030;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .habit-calendar,
+  .habit-history-details {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .calendar-day {
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+
+  .calendar-navigation {
+    margin-bottom: 22px;
+  }
+
+  .calendar-legend {
+    gap: 12px 16px;
+  }
+
+  .history-completion-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELEMÓVEL
+========================================= */
+
+@media (max-width: 480px) {
+  .habit-history-header {
+    margin-bottom: 20px;
+  }
+
+  .habit-history-header h2 {
+    font-size: 1.45rem;
+  }
+
+  .habit-history-header p {
+    font-size: 0.85rem;
+  }
+
+  .habit-calendar,
+  .habit-history-details {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .calendar-navigation {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .calendar-navigation button {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 1.5rem;
+  }
+
+  .calendar-navigation h3 {
+    font-size: 1.05rem;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-weekday {
+    padding-bottom: 9px;
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+
+  .calendar-day {
+    gap: 4px;
+    padding: 2px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+
+  .calendar-day-dot {
+    width: 4px;
+    height: 4px;
+    flex-basis: 4px;
+  }
+
+  .calendar-legend {
+    gap: 10px 13px;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .calendar-legend-item {
+    gap: 6px;
+    font-size: 0.72rem;
+  }
+
+  .calendar-legend-dot {
+    width: 8px;
+    height: 8px;
+    flex-basis: 8px;
+  }
+
+  .habit-history-details h3 {
+    font-size: 1.05rem;
+  }
+
+  .history-completion-item {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .history-habit-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day,
+  .calendar-navigation button,
+  .history-completion-item {
+    transition: none;
+  }
+
+  .calendar-day:hover,
+  .history-completion-item:hover,
+  .calendar-navigation button:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   CALENDÁRIO — PALETA UNIFORME HABITFLOW
+========================================= */
+
+.calendar-day.status-complete {
+  color: #ffffff !important;
+  background-color: #244536 !important;
+  border-color: #244536 !important;
+}
+
+.calendar-day.status-partial {
+  color: #244536 !important;
+  background-color: #b9d0b8 !important;
+  border-color: #b9d0b8 !important;
+}
+
+.calendar-day.status-missed {
+  color: #244536 !important;
+  background-color: #e7eee4 !important;
+  border-color: #e7eee4 !important;
+}
+
+.calendar-day.status-pending {
+  color: #244536 !important;
+  background-color: #f5f7f2 !important;
+  border: 1px dashed #8da58e !important;
+}
+
+.calendar-day.status-rest {
+  color: #858b82 !important;
+  background-color: #f1f2ed !important;
+  border-color: #f1f2ed !important;
+}
+
+.calendar-day.status-future {
+  color: #b4bab1 !important;
+  background-color: #fbfbf8 !important;
+  border-color: transparent !important;
+}
+
+/* Indicadores dos dias */
+
+.calendar-day.status-complete .calendar-day-dot {
+  background-color: #ffffff;
+  opacity: 0.9;
+}
+
+.calendar-day.status-partial .calendar-day-dot,
+.calendar-day.status-missed .calendar-day-dot,
+.calendar-day.status-pending .calendar-day-dot {
+  background-color: #244536;
+  opacity: 0.65;
+}
+
+/* Seleção do dia: mantém o destaque sem alterar a paleta */
+
+.calendar-day.selected-day {
+  border: 2px solid #244536 !important;
+  box-shadow: 0 0 0 3px rgb(36 69 54 / 12%);
+}
+
+/* Legenda */
+
+.calendar-legend-dot.status-missed {
+  background-color: #e7eee4;
+  border: 1px solid #b9cbb8;
+}
+
+.calendar-legend-dot.status-partial {
+  background-color: #b9d0b8;
+}
+
+.calendar-legend-dot.status-complete {
+  background-color: #244536;
+}
+
+.calendar-legend-dot.status-rest {
+  background-color: #f1f2ed;
+  border: 1px solid #d9ded5;
+}
+
+/* Modo escuro */
+
+html[data-theme="escuro"] .calendar-day.status-complete {
+  color: #ffffff !important;
+  background-color: #42684d !important;
+  border-color: #42684d !important;
+}
+
+html[data-theme="escuro"] .calendar-day.status-partial {
+  color: #1e3023 !important;
+  background-color: #a7c7aa !important;
+  border-color: #a7c7aa !important;
+}
+
+html[data-theme="escuro"] .calendar-day.status-missed {
+  color: #d2e1d0 !important;
+  background-color: #303e32 !important;
+  border-color: #303e32 !important;
+}
+
+html[data-theme="escuro"] .calendar-day.status-pending {
+  color: #d2e1d0 !important;
+  background-color: #29392d !important;
+  border-color: #607c63 !important;
+}
+
+html[data-theme="escuro"] .calendar-day.status-rest {
+  color: #aab1a7 !important;
+  background-color: #303730 !important;
+  border-color: #303730 !important;
+}
+
+html[data-theme="escuro"] .calendar-day.selected-day {
+  border-color: #a7c7aa !important;
+  box-shadow: 0 0 0 3px rgb(167 199 170 / 15%);
+}
+
+
+/* ========================================
+   LARGURA UNIFORME DAS PÁGINAS
+======================================== */
+
+:root {
+  --hf-content-max-width: 1100px;
+}
+
+.app-section {
+  width: 100%;
+  max-width: var(--hf-content-max-width);
+  margin-right: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* Evita que os elementos ultrapassem a página */
+.app-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Em ecrãs mais pequenos, utiliza a largura disponível */
+@media (max-width: 760px) {
+  .app-section {
+    width: 100%;
+    max-width: 100%;
+  }
+}

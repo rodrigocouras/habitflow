@@ -1,0 +1,596 @@
+
+.objectives-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 0 48px;
+  color: var(--hf-text, #252c28);
+}
+
+.objectives-welcome {
+  margin-bottom: 28px;
+}
+
+.objectives-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--hf-forest, #244536);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.objectives-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.objectives-heading h2 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.objectives-heading p,
+.objectives-section-heading p {
+  margin: 0;
+  color: var(--hf-text-muted, #777d75);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.objectives-heading-icon,
+.objectives-card-icon,
+.objectives-empty-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--hf-forest, #244536);
+  background: var(--hf-sage, #dce5d8);
+}
+
+.objectives-heading-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
+  font-size: 28px;
+}
+
+.objectives-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.objectives-overview-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--hf-border, #e6e4dc);
+  border-radius: 20px;
+  background: var(--hf-surface, #fffefa);
+}
+
+.objectives-card-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.objectives-overview-card p {
+  margin: 0 0 10px;
+  color: var(--hf-text-muted, #777d75);
+  font-size: 12px;
+}
+
+.objectives-overview-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.objectives-overview-card > span:last-child {
+  color: var(--hf-text-muted, #777d75);
+  font-size: 11px;
+}
+
+.objectives-content {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--hf-border, #e6e4dc);
+  border-radius: 24px;
+  background: var(--hf-surface, #fffefa);
+}
+
+.objectives-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.objectives-section-heading h3,
+.objectives-empty h3 {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.objectives-add-button,
+.objectives-empty-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--hf-forest, #244536);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.objectives-add-button:hover,
+.objectives-empty-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.objectives-add-button span {
+  font-size: 19px;
+}
+
+.objectives-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hf-border, #e6e4dc);
+}
+
+.objectives-tabs button {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hf-text-muted, #777d75);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.objectives-tabs button.is-active {
+  border-color: var(--hf-border, #e6e4dc);
+  background: var(--hf-bg, #f5f2ea);
+  color: var(--hf-forest, #244536);
+  font-weight: 700;
+}
+
+.objectives-empty {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.objectives-empty-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  font-size: 28px;
+}
+
+.objectives-empty h3 {
+  font-size: 25px;
+}
+
+.objectives-empty p {
+  max-width: 410px;
+  margin: 0 0 22px;
+  color: var(--hf-text-muted, #777d75);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+:root[data-theme="dark"] .objectives-eyebrow {
+  color: #b7cfb5;
+}
+
+:root[data-theme="dark"] .objectives-heading-icon,
+:root[data-theme="dark"] .objectives-card-icon,
+:root[data-theme="dark"] .objectives-empty-icon {
+  background: #2c4030;
+  color: #b7cfb5;
+}
+
+:root[data-theme="dark"] .objectives-tabs button.is-active {
+  background: #303a31;
+  color: #b7cfb5;
+}
+
+@media (max-width: 700px) {
+  .objectives-page {
+    padding-top: 20px;
+  }
+
+  .objectives-overview {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .objectives-overview-card {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 16px;
+  }
+
+  .objectives-card-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .objectives-overview-card p {
+    margin: 0;
+  }
+
+  .objectives-overview-card strong {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 30px;
+  }
+
+  .objectives-overview-card > span:last-child {
+    grid-column: 2;
+    margin-top: 5px;
+  }
+
+  .objectives-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .objectives-add-button {
+    width: 100%;
+  }
+
+  .objectives-heading-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .objectives-tabs {
+    gap: 5px;
+  }
+
+  .objectives-tabs button {
+    padding: 9px 10px;
+  }
+
+  .objectives-empty {
+    min-height: 260px;
+  }
+}
+
+/* Lista de objetivos */
+.objectives-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.objectives-item {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-color, #e5e4dc);
+  border-radius: 20px;
+  background: var(--card-bg, #fff);
+}
+
+.objectives-item-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.objectives-item-symbol {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #dce5d8;
+  color: #244536;
+  font-size: 22px;
+}
+
+.objectives-item-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.objectives-item-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: var(--muted-text, #777d75);
+}
+
+.objectives-item-title h3 {
+  margin: 6px 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.objectives-item-title p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-text, #777d75);
+  overflow-wrap: anywhere;
+}
+
+.objectives-item-percent {
+  font-weight: 700;
+  color: var(--accent-color, #244536);
+}
+
+.objectives-progress-track {
+  height: 8px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--progress-bg, #eceee8);
+}
+
+.objectives-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-color, #244536);
+  transition: width 200ms ease;
+}
+
+.objectives-item-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted-text, #777d75);
+}
+
+.objectives-completed-message {
+  margin: 14px 0 0;
+  color: var(--accent-color, #244536);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.objectives-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.objectives-item-actions button {
+  padding: 9px 12px;
+  border: 1px solid var(--border-color, #e5e4dc);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-color, #252c28);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.objectives-item-actions button:hover {
+  border-color: var(--accent-color, #244536);
+}
+
+/* Modal de criação e edição */
+.objectives-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgb(20 28 23 / 55%);
+  backdrop-filter: blur(4px);
+}
+
+.objectives-modal {
+  width: min(100%, 560px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid var(--border-color, #e5e4dc);
+  border-radius: 22px;
+  background: var(--card-bg, #fff);
+  color: var(--text-color, #252c28);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 18%);
+}
+
+.objectives-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.objectives-modal-heading h3 {
+  margin: 8px 0 0;
+  font-size: 24px;
+}
+
+.objectives-modal-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color, #e5e4dc);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.objectives-modal form {
+  display: grid;
+  gap: 10px;
+}
+
+.objectives-modal form label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.objectives-modal form input,
+.objectives-modal form select,
+.objectives-modal form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--border-color, #dedfd7);
+  border-radius: 10px;
+  background: var(--input-bg, #fff);
+  color: var(--text-color, #252c28);
+  font: inherit;
+  font-size: 14px;
+}
+
+.objectives-modal form input:focus,
+.objectives-modal form select:focus,
+.objectives-modal form textarea:focus {
+  outline: 2px solid var(--accent-color, #244536);
+  outline-offset: 1px;
+}
+
+.objectives-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.objectives-form-grid > div {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.objectives-form-error {
+  margin: 6px 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.objectives-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.objectives-modal-actions button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.objectives-cancel-button {
+  border-color: var(--border-color, #dedfd7) !important;
+  background: transparent;
+  color: inherit;
+}
+
+.objectives-save-button {
+  background: var(--accent-color, #244536);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .objectives-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objectives-modal {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .objectives-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .objectives-item {
+    padding: 18px;
+  }
+
+  .objectives-item-percent {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   LARGURA UNIFORME DAS PÁGINAS
+======================================== */
+
+:root {
+  --hf-content-max-width: 1100px;
+}
+
+.app-section {
+  width: 100%;
+  max-width: var(--hf-content-max-width);
+  margin-right: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* Evita que os elementos ultrapassem a página */
+.app-section > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Em ecrãs mais pequenos, utiliza a largura disponível */
+@media (max-width: 760px) {
+  .app-section {
+    width: 100%;
+    max-width: 100%;
+  }
+}
