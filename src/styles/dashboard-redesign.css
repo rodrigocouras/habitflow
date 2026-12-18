@@ -811,11 +811,11 @@
   font-size: 11px;
 }
 
-:root[data-theme="dark"] .stats-week-bar {
+:root[data-theme="escuro"] .stats-week-bar {
   background: #9AB79D;
 }
 
-:root[data-theme="dark"] .stats-best-rank {
+:root[data-theme="escuro"] .stats-best-rank {
   background: #2C4030;
   color: #B7CFB5;
 }
@@ -836,36 +836,5 @@
 
   .stats-week-value {
     font-size: 10px;
-  }
-}
-
-
-/* ========================================
-   LARGURA UNIFORME DAS PÁGINAS
-======================================== */
-
-:root {
-  --hf-content-max-width: 1100px;
-}
-
-.app-section {
-  width: 100%;
-  max-width: var(--hf-content-max-width);
-  margin-right: auto;
-  margin-left: auto;
-  min-width: 0;
-}
-
-/* Evita que os elementos ultrapassem a página */
-.app-section > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* Em ecrãs mais pequenos, utiliza a largura disponível */
-@media (max-width: 760px) {
-  .app-section {
-    width: 100%;
-    max-width: 100%;
   }
 }

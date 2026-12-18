@@ -105,12 +105,7 @@
     transform 180ms ease;
 }
 
-.calendar-navigation button:hover {
-  color: #ffffff;
-  background: var(--history-green);
-  border-color: var(--history-green);
-  transform: translateY(-1px);
-}
+
 
 .calendar-navigation button:focus-visible,
 .calendar-day:focus-visible {
@@ -717,8 +712,7 @@ html[data-theme="escuro"] .history-pending-summary {
   }
 
   .calendar-day:hover,
-  .history-completion-item:hover,
-  .calendar-navigation button:hover {
+  .history-completion-item:hover {
     transform: none;
   }
 }
@@ -839,35 +833,4 @@ html[data-theme="escuro"] .calendar-day.status-rest {
 html[data-theme="escuro"] .calendar-day.selected-day {
   border-color: #a7c7aa !important;
   box-shadow: 0 0 0 3px rgb(167 199 170 / 15%);
-}
-
-
-/* ========================================
-   LARGURA UNIFORME DAS PÁGINAS
-======================================== */
-
-:root {
-  --hf-content-max-width: 1100px;
-}
-
-.app-section {
-  width: 100%;
-  max-width: var(--hf-content-max-width);
-  margin-right: auto;
-  margin-left: auto;
-  min-width: 0;
-}
-
-/* Evita que os elementos ultrapassem a página */
-.app-section > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* Em ecrãs mais pequenos, utiliza a largura disponível */
-@media (max-width: 760px) {
-  .app-section {
-    width: 100%;
-    max-width: 100%;
-  }
 }

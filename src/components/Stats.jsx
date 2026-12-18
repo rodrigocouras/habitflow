@@ -147,6 +147,8 @@ const [melhoresHabitos, setMelhoresHabitos] = useState([]);
   }, [refreshKey]);
 
 async function carregarEstatisticas() {
+  let etapaConsulta = "hábitos";
+
   try {
     const { data: habitos, error: erroHabitos } = await supabase
       .from("habits")
@@ -159,6 +161,7 @@ async function carregarEstatisticas() {
     const inicioSemana = inicioDaSemana(hoje);
     const inicioMes = `${hoje.slice(0, 7)}-01`;
 
+    etapaConsulta = "conclusões dos hábitos";
     const { data: conclusoes, error: erroConclusoes } = await supabase
       .from("habit_completions")
       .select("habit_id, date, completed")
@@ -404,7 +407,14 @@ async function carregarEstatisticas() {
     setMelhorStreak(melhorStreakGlobal);
     setNomesMelhorStreak(habitosMelhorStreak);
   } catch (error) {
-    console.error("Erro ao carregar estatísticas:", error);
+    console.error("Erro ao carregar estatísticas", {
+      etapa: etapaConsulta,
+      mensagem: error?.message,
+      codigo: error?.code,
+      detalhes: error?.details,
+      sugestao: error?.hint,
+      estadoHttp: error?.status,
+    });
   } finally {
     setACarregar(false);
   }

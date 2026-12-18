@@ -78,7 +78,7 @@ body {
   margin: 0;
   background: var(--hf-bg);
   color: var(--hf-text);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Atkinson Hyperlegible", sans-serif;
   transition:
     background-color var(--hf-transition),
     color var(--hf-transition);
@@ -162,7 +162,7 @@ a {
   color: var(--hf-text);
   text-decoration: none;
 
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -0.8px;
@@ -181,7 +181,7 @@ a {
   color: #FFFFFF;
   border-radius: 15px;
 
-  font-family: "DM Sans", sans-serif;
+  font-family: "Atkinson Hyperlegible", sans-serif;
   font-size: 24px;
   font-weight: 600;
 
@@ -334,7 +334,7 @@ html[data-theme="escuro"] .sidebar-link.active::before {
   margin: 0 0 5px;
 
   color: var(--hf-text);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 17px;
   font-weight: 700;
 }
@@ -391,7 +391,7 @@ html[data-theme="escuro"] .sidebar-link.active::before {
   margin: 0 0 9px;
 
   color: var(--hf-text);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(30px, 3vw, 40px);
   font-weight: 700;
   letter-spacing: -1px;
@@ -456,11 +456,7 @@ html[data-theme="escuro"] .sidebar-link.active::before {
     border-color var(--hf-transition);
 }
 
-.btn-tema:hover {
-  background: var(--hf-primary-soft);
-  border-color: var(--hf-sage-dark);
-  transform: translateY(-2px);
-}
+
 
 .btn-adicionar-habito {
   display: inline-flex;
@@ -494,12 +490,7 @@ html[data-theme="escuro"] .btn-adicionar-habito {
   color: #202923;
 }
 
-.btn-adicionar-habito:hover {
-  background: var(--hf-primary-hover);
-  border-color: var(--hf-primary-hover);
-  box-shadow: var(--hf-shadow);
-  transform: translateY(-2px);
-}
+
 
 .btn-adicionar-habito:active,
 .btn-tema:active {
@@ -507,7 +498,7 @@ html[data-theme="escuro"] .btn-adicionar-habito {
 }
 
 .btn-adicionar-habito > span {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1;
 }
@@ -567,7 +558,7 @@ html[data-theme="escuro"] .btn-adicionar-habito {
   margin: 0;
 
   color: var(--hf-text);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 25px;
   font-weight: 700;
   line-height: 1.3;
@@ -597,10 +588,7 @@ html[data-theme="escuro"] .btn-adicionar-habito {
     background-color var(--hf-transition);
 }
 
-.popup-fechar:hover {
-  color: var(--hf-text);
-  background: var(--hf-primary-soft);
-}
+
 
 /* Animação do popup */
 

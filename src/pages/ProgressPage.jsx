@@ -1,5 +1,6 @@
 
 import Progress from "../components/Progress";
+import "../styles/Progress.css";
 
 function ProgressPage({ refreshKey }) {
   return (

@@ -1,8 +1,373 @@
-* {
-  box-sizing: border-box;
+/* Shared finishing layer: one palette and consistent controls across pages. */
+:root {
+  --hf-bg: #f5f2ea;
+  --hf-surface: #fff;
+  --hf-surface-soft: #f8f7f2;
+  --hf-sidebar: #fff;
+  --hf-primary: #244536;
+  --hf-primary-hover: #193629;
+  --hf-primary-soft: #e5ece3;
+  --hf-sage: #dce5d8;
+  --hf-sage-dark: #b9d0b8;
+  --hf-sand: #d9b99b;
+  --hf-text: #252c28;
+  --hf-text-soft: #69736b;
+  --hf-text-muted: #69736b;
+  --hf-border: #e6e7df;
+  --hf-transition: 180ms ease;
+  --hf-button-hover-shadow: 0 7px 18px rgba(111, 161, 99, .28);
+  --hf-font-ui: "Atkinson Hyperlegible", Arial, sans-serif;
+  --hf-font-display: "Lora", Georgia, serif;
+  color-scheme: light;
 }
 
+html[data-theme="escuro"] {
+  --hf-bg: #171e1a;
+  --hf-surface: #202923;
+  --hf-surface-soft: #252f28;
+  --hf-sidebar: #1c251f;
+  --hf-primary: #b9d0b8;
+  --hf-primary-hover: #d1e0ce;
+  --hf-primary-soft: #2c4032;
+  --hf-sage: #334638;
+  --hf-sage-dark: #829f82;
+  --hf-sand: #bfa184;
+  --hf-text: #f0f1e9;
+  --hf-text-soft: #aab5aa;
+  --hf-text-muted: #aab5aa;
+  --hf-border: #354138;
+  --hf-button-hover-shadow: 0 7px 18px rgba(151, 204, 139, .25);
+  color-scheme: dark;
+}
+
+html { min-height: 100%; scroll-behavior: smooth; }
 body {
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
-  font-family: Arial, sans-serif;
+  background: var(--hf-bg);
+  color: var(--hf-text);
+  font-family: var(--hf-font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--hf-transition), color var(--hf-transition);
+}
+
+h1, h2, h3 {
+  font-family: var(--hf-font-display);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+button, input, select, textarea, .app-nav-link {
+  font-family: var(--hf-font-ui);
+}
+
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--hf-primary) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.dashboard-page {
+  --dash-bg: var(--hf-bg);
+  --dash-surface: var(--hf-surface);
+  --dash-green: var(--hf-primary);
+  --dash-green-light: var(--hf-primary-soft);
+  --dash-green-soft: var(--hf-surface-soft);
+  --dash-text: var(--hf-text);
+  --dash-muted: var(--hf-text-soft);
+  --dash-border: var(--hf-border);
+  --dash-sand: var(--hf-surface-soft);
+}
+
+.app-shell { min-height: 100vh; }
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--hf-surface);
+  border-bottom: 1px solid var(--hf-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.app-topbar.is-scrolled {
+  background: color-mix(in srgb, var(--hf-surface) 76%, transparent);
+}
+.app-topbar.is-scrolled .app-nav-link { opacity: .62; }
+.app-topbar.is-scrolled .app-nav-link.active { opacity: .78; }
+.app-topbar.is-scrolled .app-nav-link:hover,
+.app-topbar.is-scrolled .app-nav-link:focus-visible { opacity: 1; }
+.app-topbar-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  width: min(calc(100% - 56px), 1280px);
+  min-height: 82px;
+  margin: 0 auto;
+}
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  margin: 0;
+  color: var(--hf-text);
+  text-decoration: none;
+  font-family: var(--hf-font-display);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -.6px;
+  white-space: nowrap;
+}
+.app-brand-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: var(--hf-primary);
+  color: var(--hf-bg);
+  font: 700 22px var(--hf-font-ui);
+}
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.app-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--hf-text-soft);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--hf-transition), background-color var(--hf-transition), border-color var(--hf-transition);
+}
+.app-nav-link:hover { color: var(--hf-text); background: var(--hf-surface-soft); }
+.app-nav-link.active {
+  color: var(--hf-primary);
+  background: var(--hf-primary-soft);
+  border-color: color-mix(in srgb, var(--hf-primary) 12%, transparent);
+}
+.app-nav-icon { font-size: 15px; line-height: 1; }
+.app-topbar-actions { display: flex; align-items: center; gap: 10px; }
+.app-topbar-actions .btn-tema { width: 38px; height: 38px; border-radius: 12px; font-size: 15px; }
+.app-topbar-actions .btn-adicionar-habito {
+  min-height: 36px;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 12px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.app-topbar-actions .btn-adicionar-habito > span:first-child { font-size: 16px; }
+.app-main {
+  width: min(calc(100% - 56px), 1160px);
+  min-width: 0;
+  min-height: calc(100vh - 82px);
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+.hf-page, .dashboard-page, .objectives-page, .settings-page, .app-section {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-right: 0;
+  margin-left: 0;
+}
+.hf-page { min-height: 0; padding: 0 0 32px; }
+.objectives-page { padding: 0 0 48px; }
+.app-section { margin-top: 0; margin-bottom: 0; }
+.app-section > * { min-width: 0; max-width: 100%; }
+
+/* Controls used inside the new/edit habit dialog. */
+.habit-form-popup { display: grid; gap: 16px; }
+.habit-form-popup .custom-select { position: relative; }
+.habit-form-popup .custom-select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--hf-border);
+  border-radius: 11px;
+  background: var(--hf-surface);
+  color: var(--hf-text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.habit-form-popup .custom-select-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--hf-border);
+  border-radius: 12px;
+  background: var(--hf-surface);
+  box-shadow: var(--hf-shadow);
+}
+.habit-form-popup .custom-select-options button {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hf-text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.habit-form-popup .habit-days-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+.habit-form-popup .habit-day-button {
+  min-width: 42px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--hf-border);
+  border-radius: 10px;
+  background: var(--hf-surface);
+  color: var(--hf-text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.habit-form-popup .habit-day-button.selected {
+  border-color: var(--hf-primary);
+  background: var(--hf-primary-soft);
+  color: var(--hf-primary);
+}
+.habit-form-popup .habit-days-description,
+.habit-form-popup .habit-days-summary,
+.habit-form-popup .hf-form-hint {
+  color: var(--hf-text-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.habit-form-popup .habit-days-description { margin: 0 0 10px; }
+.habit-form-popup .habit-days-summary { margin: 9px 0 0; }
+.habit-form-popup .hf-form-hint { margin: 7px 0 0; }
+.habit-form-popup .habit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 5px;
+  padding-top: 17px;
+  border-top: 1px solid var(--hf-border);
+}
+.habit-form-popup .habit-form-actions button {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid var(--hf-border);
+  border-radius: 11px;
+  background: var(--hf-surface);
+  color: var(--hf-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.habit-form-popup .habit-form-actions button[type="submit"] {
+  border-color: var(--hf-primary);
+  background: var(--hf-primary);
+  color: #fff;
+}
+html[data-theme="escuro"] .habit-form-popup .habit-form-actions button[type="submit"] {
+  color: #17231a;
+}
+.habit-form-popup .habit-form-actions button:disabled,
+.habit-form-popup .habit-day-button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 1040px) {
+  .app-topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+    width: min(calc(100% - 40px), 920px);
+    padding-top: 12px;
+  }
+  .app-nav {
+    order: 3;
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .app-nav::-webkit-scrollbar { display: none; }
+  .app-main { width: min(calc(100% - 40px), 920px); }
+}
+
+@media (max-width: 600px) {
+  .app-topbar-inner { width: calc(100% - 32px); }
+  .app-main { width: calc(100% - 32px); padding: 26px 0 44px; }
+  .app-brand { gap: 8px; font-size: 20px; }
+  .app-brand-icon { display: none; }
+  .app-topbar-actions { gap: 7px; }
+  .app-topbar-actions .btn-tema { display: none; }
+  .app-topbar-actions .btn-adicionar-habito { min-height: 36px; padding: 5px 9px; font-size: 16px; }
+  .app-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 9px;
+    padding: 0 0 10px;
+    overflow: visible;
+  }
+  .app-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 7px 4px;
+    border-radius: 11px;
+    font-size: 10px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .app-nav-icon { font-size: 16px; }
+  .app-topbar.is-scrolled .app-nav-link { opacity: .48; }
+  .app-topbar.is-scrolled .app-nav-link.active { opacity: .68; }
+  .app-topbar.is-scrolled .app-nav-link:hover,
+  .app-topbar.is-scrolled .app-nav-link:focus-visible { opacity: 1; }
+}
+
+@media (max-width: 360px) {
+  .app-topbar-inner { width: calc(100% - 24px); }
+  .app-topbar-actions .btn-adicionar-habito { padding-right: 7px; padding-left: 7px; }
+  .app-nav { gap: 4px; }
+  .app-nav-link { min-height: 50px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

@@ -3,7 +3,7 @@
    Paleta: Ivory · Sage · Forest · Sand
    ========================================================= */
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@400;500;600;700&display=swap");
 
 /* =========================================================
    1. VARIÁVEIS E RESET
@@ -60,7 +60,7 @@ html {
 
 body {
   overflow-x: clip;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Atkinson Hyperlegible", sans-serif;
   color: var(--hf-text);
   background: var(--hf-bg);
   -webkit-font-smoothing: antialiased;
@@ -159,7 +159,7 @@ textarea:focus-visible {
 
 .hf-welcome h1 {
   margin-bottom: 22px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(38px, 5vw, 64px);
   font-weight: 500;
   letter-spacing: -2px;
@@ -251,7 +251,7 @@ textarea:focus-visible {
 
 .hf-routine-header h2 {
   margin-bottom: 10px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(30px, 3vw, 40px);
   font-weight: 500;
   letter-spacing: -1px;
@@ -292,11 +292,7 @@ textarea:focus-visible {
   line-height: 1;
 }
 
-.hf-add-button:hover {
-  transform: translateY(-2px);
-  background: var(--hf-primary-hover);
-  box-shadow: var(--hf-shadow-md);
-}
+
 
 .hf-add-button:active {
   transform: translateY(0);
@@ -337,10 +333,7 @@ textarea:focus-visible {
     background var(--hf-transition);
 }
 
-.hf-filter:hover {
-  border-color: var(--hf-forest);
-  color: var(--hf-forest);
-}
+
 
 .hf-filter.active,
 .hf-filter[aria-pressed="true"] {
@@ -390,7 +383,7 @@ textarea:focus-visible {
 
 .hf-moment-title-line h3 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 23px;
   font-weight: 500;
   letter-spacing: -0.4px;
@@ -507,17 +500,9 @@ textarea:focus-visible {
     border-color var(--hf-transition);
 }
 
-.hf-icon-button:hover {
-  border-color: var(--hf-border);
-  color: var(--hf-forest);
-  background: var(--hf-surface-soft);
-}
 
-.hf-delete-button:hover {
-  border-color: rgba(183, 92, 81, 0.15);
-  color: var(--hf-danger);
-  background: #FBF0ED;
-}
+
+
 
 .hf-card-content {
   flex: 1;
@@ -548,7 +533,7 @@ textarea:focus-visible {
 
 .hf-habit-card h3 {
   margin-bottom: 9px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.4px;
@@ -651,10 +636,7 @@ textarea:focus-visible {
     opacity var(--hf-transition);
 }
 
-.hf-complete-button:hover:not(:disabled) {
-  border-color: var(--hf-primary-hover);
-  background: var(--hf-primary-hover);
-}
+
 
 .hf-complete-button.is-done {
   border-color: #D4E0D0;
@@ -662,10 +644,7 @@ textarea:focus-visible {
   background: var(--hf-success-bg);
 }
 
-.hf-complete-button.is-done:hover:not(:disabled) {
-  border-color: #C6D8C0;
-  background: #D8E5D3;
-}
+
 
 .hf-complete-button:disabled,
 .hf-icon-button:disabled,
@@ -738,7 +717,7 @@ textarea:focus-visible {
 
 .hf-empty-state h3 {
   margin-bottom: 8px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 23px;
   font-weight: 500;
 }
@@ -855,10 +834,10 @@ textarea:focus-visible {
 
 /* =========================================================
    10. TEMA ESCURO
-   Ativado através de data-theme="dark" no elemento html.
+   Ativado através de data-theme="escuro" no elemento html.
    ========================================================= */
 
-:root[data-theme="dark"] {
+:root[data-theme="escuro"] {
   --hf-bg: #171E19;
   --hf-surface: #222B24;
   --hf-surface-soft: #2A342C;
@@ -876,12 +855,12 @@ textarea:focus-visible {
   --hf-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.24);
 }
 
-:root[data-theme="dark"] body {
+:root[data-theme="escuro"] body {
   color: var(--hf-text);
   background: var(--hf-bg);
 }
 
-:root[data-theme="dark"] .hf-welcome {
+:root[data-theme="escuro"] .hf-welcome {
   border-color: var(--hf-border);
   background:
     radial-gradient(
@@ -892,122 +871,104 @@ textarea:focus-visible {
     linear-gradient(125deg, #222D24 0%, #29382C 100%);
 }
 
-:root[data-theme="dark"] .hf-welcome h1 span,
-:root[data-theme="dark"] .hf-welcome-copy .hf-eyebrow,
-:root[data-theme="dark"] .hf-art-sun,
-:root[data-theme="dark"] .hf-footer span {
+:root[data-theme="escuro"] .hf-welcome h1 span,
+:root[data-theme="escuro"] .hf-welcome-copy .hf-eyebrow,
+:root[data-theme="escuro"] .hf-art-sun,
+:root[data-theme="escuro"] .hf-footer span {
   color: #B7CFB5;
 }
 
-:root[data-theme="dark"] .hf-intro {
+:root[data-theme="escuro"] .hf-intro {
   color: #B0B9AC;
 }
 
-:root[data-theme="dark"] .hf-art-circle-one {
+:root[data-theme="escuro"] .hf-art-circle-one {
   background: rgba(220, 229, 216, 0.04);
 }
 
-:root[data-theme="dark"] .hf-art-circle-two {
+:root[data-theme="escuro"] .hf-art-circle-two {
   background: rgba(245, 242, 234, 0.03);
 }
 
-:root[data-theme="dark"] .hf-add-button,
-:root[data-theme="dark"] .hf-complete-button {
+:root[data-theme="escuro"] .hf-add-button,
+:root[data-theme="escuro"] .hf-complete-button {
   border-color: #9AB79D;
   color: #17231A;
   background: #9AB79D;
 }
 
-:root[data-theme="dark"] .hf-add-button:hover,
-:root[data-theme="dark"] .hf-complete-button:hover:not(:disabled) {
-  border-color: #B0C9B0;
-  background: #B0C9B0;
-}
 
-:root[data-theme="dark"] .hf-filter.active,
-:root[data-theme="dark"] .hf-filter[aria-pressed="true"] {
+
+:root[data-theme="escuro"] .hf-filter.active,
+:root[data-theme="escuro"] .hf-filter[aria-pressed="true"] {
   border-color: #9AB79D;
   color: #17231A;
   background: #9AB79D;
 }
 
-:root[data-theme="dark"] .hf-filter:hover {
-  border-color: #9AB79D;
-  color: #B7CFB5;
-}
 
-:root[data-theme="dark"] .hf-moment-symbol,
-:root[data-theme="dark"] .hf-habit-icon,
-:root[data-theme="dark"] .hf-empty-symbol {
+
+:root[data-theme="escuro"] .hf-moment-symbol,
+:root[data-theme="escuro"] .hf-habit-icon,
+:root[data-theme="escuro"] .hf-empty-symbol {
   border-color: var(--hf-border);
   color: #B7CFB5;
   background: #2C4030;
 }
 
-:root[data-theme="dark"] .hf-habit-card.is-complete {
+:root[data-theme="escuro"] .hf-habit-card.is-complete {
   border-color: #405542;
   background: #202B22;
 }
 
-:root[data-theme="dark"] .hf-category {
+:root[data-theme="escuro"] .hf-category {
   color: #B6C0B1;
   background: #303A31;
 }
 
-:root[data-theme="dark"] .hf-icon-button:hover {
-  border-color: var(--hf-border);
-  color: #B7CFB5;
-  background: #303A31;
-}
 
-:root[data-theme="dark"] .hf-delete-button:hover {
-  border-color: #68423C;
-  color: #F0A89B;
-  background: #3A2927;
-}
 
-:root[data-theme="dark"] .hf-complete-button.is-done {
+
+
+:root[data-theme="escuro"] .hf-complete-button.is-done {
   border-color: #405542;
   color: #D6E8D2;
   background: #2C4030;
 }
 
-:root[data-theme="dark"] .hf-complete-button.is-done:hover:not(:disabled) {
-  border-color: #506A51;
-  background: #354B37;
-}
 
-:root[data-theme="dark"] .hf-progress-track {
+
+:root[data-theme="escuro"] .hf-progress-track {
   background: #3A443A;
 }
 
-:root[data-theme="dark"] .hf-progress-fill {
+:root[data-theme="escuro"] .hf-progress-fill {
   background: #9AB79D;
 }
 
-:root[data-theme="dark"] .hf-empty-state {
+:root[data-theme="escuro"] .hf-empty-state {
   border-color: #465247;
   background: rgba(255, 255, 255, 0.02);
 }
 
-:root[data-theme="dark"] .hf-filter-empty {
+:root[data-theme="escuro"] .hf-filter-empty {
   background: #252F27;
 }
 
-:root[data-theme="dark"] .habit-form-popup input,
-:root[data-theme="dark"] .habit-form-popup select,
-:root[data-theme="dark"] .habit-form-popup textarea {
+:root[data-theme="escuro"] .habit-form-popup input,
+:root[data-theme="escuro"] .habit-form-popup select,
+:root[data-theme="escuro"] .habit-form-popup textarea {
   border-color: var(--hf-border);
   color: var(--hf-text);
   background: var(--hf-surface);
 }
 
-:root[data-theme="dark"] .habit-form-popup option {
+:root[data-theme="escuro"] .habit-form-popup option {
   color: var(--hf-text);
   background: var(--hf-surface);
 }
 
-:root[data-theme="dark"] .hf-footer {
+:root[data-theme="escuro"] .hf-footer {
   border-color: var(--hf-border);
 }
 
@@ -1274,7 +1235,7 @@ textarea:focus-visible {
 
 .hf-habit-title {
   margin: 0 0 9px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.4px;
@@ -1346,25 +1307,25 @@ textarea:focus-visible {
   }
 }
 
-:root[data-theme="dark"] .hf-status.is-complete {
+:root[data-theme="escuro"] .hf-status.is-complete {
   color: #B7CFB5;
 }
 
-:root[data-theme="dark"] .hf-status.is-complete .hf-status-dot {
+:root[data-theme="escuro"] .hf-status.is-complete .hf-status-dot {
   background: #9AB79D;
 }
 
-:root[data-theme="dark"] .hf-detail-symbol {
+:root[data-theme="escuro"] .hf-detail-symbol {
   color: #B7CFB5;
 }
 
-:root[data-theme="dark"] .hf-complete-button.is-disabled {
+:root[data-theme="escuro"] .hf-complete-button.is-disabled {
   border-color: var(--hf-border);
   color: var(--hf-text-muted);
   background: var(--hf-surface-soft);
 }
 
-:root[data-theme="dark"] .hf-button-check {
+:root[data-theme="escuro"] .hf-button-check {
   background: rgba(154, 183, 157, 0.15);
 }
 
@@ -1412,7 +1373,7 @@ textarea:focus-visible {
 
 .hf-summary-heading h3 {
   margin: 0 0 8px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 500;
   letter-spacing: -0.8px;
@@ -1498,7 +1459,7 @@ textarea:focus-visible {
 
 .hf-summary-value {
   margin-bottom: 8px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(30px, 3vw, 42px);
   font-weight: 500;
   letter-spacing: -1.5px;
@@ -1509,7 +1470,7 @@ textarea:focus-visible {
 .hf-summary-value span {
   margin-left: 5px;
   color: var(--hf-text-muted);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Atkinson Hyperlegible", sans-serif;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0;
@@ -1567,29 +1528,29 @@ textarea:focus-visible {
 
 /* Tema escuro */
 
-:root[data-theme="dark"] .hf-summary-heading .hf-eyebrow,
-:root[data-theme="dark"] .hf-summary-progress-heading strong {
+:root[data-theme="escuro"] .hf-summary-heading .hf-eyebrow,
+:root[data-theme="escuro"] .hf-summary-progress-heading strong {
   color: #B7CFB5;
 }
 
-:root[data-theme="dark"] .hf-summary-illustration,
-:root[data-theme="dark"] .hf-summary-icon.is-success {
+:root[data-theme="escuro"] .hf-summary-illustration,
+:root[data-theme="escuro"] .hf-summary-icon.is-success {
   border-color: var(--hf-border);
   color: #B7CFB5;
   background: #2C4030;
 }
 
-:root[data-theme="dark"] .hf-summary-icon.is-pending {
+:root[data-theme="escuro"] .hf-summary-icon.is-pending {
   color: #E3C19A;
   background: #40352A;
 }
 
-:root[data-theme="dark"] .hf-summary-icon.is-weekly {
+:root[data-theme="escuro"] .hf-summary-icon.is-weekly {
   color: #B7CFB5;
   background: #303A31;
 }
 
-:root[data-theme="dark"] .hf-summary-progress-fill {
+:root[data-theme="escuro"] .hf-summary-progress-fill {
   background: #9AB79D;
 }
 
@@ -1662,35 +1623,5 @@ textarea:focus-visible {
   .hf-summary-progress {
     margin-top: 20px;
     padding-top: 18px;
-  }
-}
-
-/* ========================================
-   LARGURA UNIFORME DAS PÁGINAS
-======================================== */
-
-:root {
-  --hf-content-max-width: 1100px;
-}
-
-.app-section {
-  width: 100%;
-  max-width: var(--hf-content-max-width);
-  margin-right: auto;
-  margin-left: auto;
-  min-width: 0;
-}
-
-/* Evita que os elementos ultrapassem a página */
-.app-section > * {
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* Em ecrãs mais pequenos, utiliza a largura disponível */
-@media (max-width: 760px) {
-  .app-section {
-    width: 100%;
-    max-width: 100%;
   }
 }

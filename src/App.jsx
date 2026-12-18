@@ -7,7 +7,6 @@ import {
   Route,
 } from "react-router-dom";
 
-import Home from "./pages/Home";
 import Habits from "./pages/Habits";
 import ProgressPage from "./pages/ProgressPage";
 import HistoryPage from "./pages/HistoryPage";
@@ -21,6 +20,7 @@ function AppContent() {
   const [refreshKey, setRefreshKey] = useState(0);
   const [popupAberto, setPopupAberto] = useState(false);
   const [habitoAEditar, setHabitoAEditar] = useState(null);
+  const [paginaDeslocada, setPaginaDeslocada] = useState(false);
 
   const [tema, setTema] = useState(() => {
     return localStorage.getItem("habitflow-tema") || "claro";
@@ -31,47 +31,28 @@ function AppContent() {
     localStorage.setItem("habitflow-tema", tema);
   }, [tema]);
 
-  const dataAtual = new Date().toLocaleDateString("pt-PT", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  useEffect(() => {
+    function atualizarDeslocamento() {
+      setPaginaDeslocada(window.scrollY > 12);
+    }
+
+    atualizarDeslocamento();
+    window.addEventListener("scroll", atualizarDeslocamento, { passive: true });
+    return () => window.removeEventListener("scroll", atualizarDeslocamento);
+  }, []);
 
   const menu = [
-  {
-    id: "habitos",
-    path: "/",
-    icon: "✓",
-    label: "Os meus hábitos",
-  },
-  {
-    id: "dashboard",
-    path: "/dashboard",
-    icon: "▦",
-    label: "Dashboard",
-  },
-  {
-  id: "objetivos",
-  path: "/objetivos",
-  icon: "◎",
-  label: "Objetivos e desafios",
-},
-  {
-    id: "historico",
-    path: "/historico",
-    icon: "▦",
-    label: "Calendário e histórico",
-  },
-];
-function atualizarHabitos() {
-  setRefreshKey((valor) => valor + 1);
-}
+    { id: "habitos", path: "/", icon: "✓", label: "Hábitos" },
+    { id: "dashboard", path: "/dashboard", icon: "▦", label: "Dashboard" },
+    { id: "objetivos", path: "/objetivos", icon: "◎", label: "Objetivos" },
+    { id: "historico", path: "/historico", icon: "▤", label: "Histórico" },
+    { id: "progresso", path: "/progresso", icon: "◔", label: "Progresso" },
+    { id: "definicoes", path: "/definicoes", icon: "⚙", label: "Definições" },
+  ];
 
-function guardarHabito() {
-  setRefreshKey((valor) => valor + 1);
-  fecharPopup();
-}
+  function atualizarHabitos() {
+    setRefreshKey((valor) => valor + 1);
+  }
 
   function abrirPopupNovo() {
     setHabitoAEditar(null);
@@ -96,101 +77,55 @@ function guardarHabito() {
 
   return (
     <div className="app-shell">
-      <aside className="app-sidebar">
-       <NavLink className="app-brand" to="/">
-  <span className="app-brand-icon">✓</span>
-  <span>HabitFlow</span>
-</NavLink>
-
-        <div className="sidebar-label">MENU PRINCIPAL</div>
-
-        <nav className="sidebar-nav" aria-label="Menu principal">
-          {menu.map((item) => (
-            <NavLink
-              key={item.id}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? "active" : ""}`
-              }
-            >
-              <span className="sidebar-link-icon">
-                {item.icon}
-              </span>
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="sidebar-footer-icon">✦</div>
-          <p>Pequenos passos.</p>
-          <span>Grandes mudanças.</span>
-        </div>
-
-        <div className="sidebar-settings">
-          <NavLink
-            to="/definicoes"
-            className={({ isActive }) =>
-              `sidebar-link ${isActive ? "active" : ""}`
-            }
-          >
-            <span className="sidebar-link-icon">⚙</span>
-            <span>Definições</span>
+      <header className={`app-topbar ${paginaDeslocada ? "is-scrolled" : ""}`}>
+        <div className="app-topbar-inner">
+          <NavLink className="app-brand" to="/" aria-label="HabitFlow — início">
+            <span className="app-brand-icon" aria-hidden="true">✓</span>
+            <span>HabitFlow</span>
           </NavLink>
-        </div>
-      </aside>
 
-      <main className="app-main">
-        <header className="dashboard-header" id="inicio">
-          <div className="dashboard-welcome">
-            <span className="dashboard-eyebrow">
-              O TEU ESPAÇO PESSOAL
-            </span>
+          <nav className="app-nav" aria-label="Menu principal">
+            {menu.map((item) => (
+              <NavLink
+                key={item.id}
+                to={item.path}
+                end={item.path === "/"}
+                className={({ isActive }) =>
+                  `app-nav-link ${isActive ? "active" : ""}`
+                }
+              >
+                <span className="app-nav-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
 
-            <h1>Vamos evoluir?</h1>
-
-            <p>
-              Constrói bons hábitos, um dia de cada vez.
-            </p>
-
-            <span className="dashboard-date">
-              {dataAtual}
-            </span>
-          </div>
-
-          <div className="dashboard-header-actions">
+          <div className="app-topbar-actions">
             <button
               type="button"
               className="btn-tema"
               onClick={alternarTema}
-              aria-label={
-                tema === "escuro"
-                  ? "Ativar modo claro"
-                  : "Ativar modo escuro"
-              }
-              title={
-                tema === "escuro"
-                  ? "Modo claro"
-                  : "Modo escuro"
-              }
+              aria-label={tema === "escuro" ? "Ativar modo claro" : "Ativar modo escuro"}
+              title={tema === "escuro" ? "Modo claro" : "Modo escuro"}
             >
               {tema === "escuro" ? "☀️" : "🌙"}
             </button>
-
             <button
               type="button"
               className="btn-adicionar-habito"
               onClick={abrirPopupNovo}
             >
               <span aria-hidden="true">+</span>
-              Adicionar hábito
+              <span>Novo hábito</span>
             </button>
           </div>
-        </header>
+        </div>
+      </header>
 
-        
-<Routes>
+      <main className="app-main">
+        <Routes>
   <Route
     path="/"
     element={
